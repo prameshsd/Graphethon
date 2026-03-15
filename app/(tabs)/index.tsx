@@ -1,98 +1,137 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { useRouter } from 'expo-router';
+import {
+  View, Text, TouchableOpacity,
+  StyleSheet, StatusBar, ScrollView
+} from 'react-native';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
+      <StatusBar barStyle="light-content" />
+
+      <Text style={styles.shield}>🛡️</Text>
+      <Text style={styles.title}>FraudShield</Text>
+      <Text style={styles.subtitle}>
+        India's First Real-Time{'\n'}Scam Interception System
+      </Text>
+
+      <View style={styles.statBox}>
+        <Text style={styles.statNumber}>₹22,845 Cr</Text>
+        <Text style={styles.statLabel}>stolen from Indians in 2024</Text>
+        <Text style={styles.statSource}>MHA — Lok Sabha 2025</Text>
+      </View>
+
+      <View style={styles.statBox}>
+        <Text style={styles.statNumber}>22.68 Lakh+</Text>
+        <Text style={styles.statLabel}>cybercrime cases reported in 2024</Text>
+        <Text style={styles.statSource}>NCRP / I4C 2024</Text>
+      </View>
+
+      <View style={styles.statBox}>
+        <Text style={styles.statNumber}>7,000/day</Text>
+        <Text style={styles.statLabel}>complaints filed daily</Text>
+        <Text style={styles.statSource}>I4C India</Text>
+      </View>
+
+      <Text style={styles.tagline}>
+        "Every tool fights fraud after.{'\n'}FraudShield fights it during."
+      </Text>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push('/screens/call')}
+      >
+        <Text style={styles.buttonText}>▶  START DEMO CALL</Text>
+      </TouchableOpacity>
+
+      <Text style={styles.footer}>
+        Track 3 — Digital Infrastructure & Security{'\n'}
+        SDG 9 & SDG 16 — Graph-e-Thon 3.0
+      </Text>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  scroll: {
+    flex: 1,
+    backgroundColor: '#0D0D1A',
+  },
+  container: {
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    padding: 24,
+    paddingTop: 60,
+    paddingBottom: 40,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  shield: { fontSize: 64, marginBottom: 8 },
+  title: {
+    fontSize: 36,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 6,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  subtitle: {
+    fontSize: 14,
+    color: '#E63946',
+    textAlign: 'center',
+    fontStyle: 'italic',
+    marginBottom: 28,
+  },
+  statBox: {
+    backgroundColor: '#1A1A35',
+    borderWidth: 1,
+    borderColor: '#E63946',
+    borderRadius: 8,
+    padding: 12,
+    width: '100%',
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  statNumber: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#E63946',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#F0F0F0',
+    marginTop: 2,
+  },
+  statSource: {
+    fontSize: 10,
+    color: '#888888',
+    fontStyle: 'italic',
+    marginTop: 2,
+  },
+  tagline: {
+    fontSize: 13,
+    color: '#F4845F',
+    fontStyle: 'italic',
+    textAlign: 'center',
+    marginVertical: 20,
+    lineHeight: 20,
+  },
+  button: {
+    backgroundColor: '#E63946',
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 8,
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  footer: {
+    fontSize: 10,
+    color: '#333355',
+    textAlign: 'center',
+    lineHeight: 16,
   },
 });
